@@ -6,11 +6,8 @@ RUN curl --fail https://devops-cli-workshop.s3.eu-west-2.amazonaws.com/cliapp --
 RUN chmod +x cliapp
 # The data folder should be shared with the webapp
 ENV DATA_FOLDER=/opt/chimera/data
-# Mounting a volume automatically creates the target folder, so you can delete this line once that is set up
-RUN mkdir $DATA_FOLDER
-RUN mkdir /var/log/chimera
 
-COPY ./run.sh .run.sh
+COPY ./run.sh ./run.sh
 RUN chmod +x ./run.sh
 
 ENTRYPOINT ["bash", "./run.sh" ]
