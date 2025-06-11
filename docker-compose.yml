@@ -1,0 +1,17 @@
+name: chimera
+services:
+  cliapp:
+    image: ubuntu:xenial
+    build: cliapp
+    volumes:
+      - vol:/opt/chimera/data
+  webapp:
+    image: ubuntu:xenial
+    build: webapp
+    ports:
+      - 8080:80
+    volumes:
+      - vol:/opt/chimera/data
+
+volumes:
+  vol:
