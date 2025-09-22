@@ -1,5 +1,4 @@
 FROM ubuntu:xenial
-WORKDIR /opt/chimera/bin
 RUN apt-get update
 RUN apt-get install -y curl
 

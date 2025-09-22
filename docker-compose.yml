@@ -1,19 +1,29 @@
 name: chimera
 services:
+  reverse-proxy:
+    build: reverse-proxy
+    ports:
+      - 8080:80
+    depends_on:
+      - webapp
+
   cliapp:
     build: cliapp
     environment:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+    depends_on:
+      - redis
 
   webapp:
     build: webapp
     ports:
-      - 8080:80
     platform: linux/amd64
     environment:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+    depends_on:
+      - redis
 
   redis:
     image: "redis:alpine"
